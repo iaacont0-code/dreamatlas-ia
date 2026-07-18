@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-stone-200 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(61, 160, 152, 0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(196, 145, 58, 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-gold-50;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-700;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-ink-900/60 backdrop-blur-xl border border-gold-400/10;
+  }
+  .glass-strong {
+    @apply bg-ink-800/70 backdrop-blur-xl border border-gold-400/15;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-100 via-gold-300 to-gold-500 bg-clip-text text-transparent;
+  }
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-ink-950 font-medium tracking-wide hover:from-gold-300 hover:to-gold-500 transition-all duration-300 shadow-lg shadow-gold-600/20;
+  }
+  .btn-ghost {
+    @apply px-5 py-2.5 rounded-lg border border-gold-400/20 text-gold-100 hover:bg-gold-400/10 hover:border-gold-400/40 transition-all duration-300;
+  }
+  .card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:border-gold-400/25;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg bg-ink-900/80 border border-gold-400/15 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-gold-400/50 focus:ring-1 focus:ring-gold-400/30 transition-all;
+  }
+  .label {
+    @apply block text-xs uppercase tracking-widest text-gold-300/70 mb-2 font-medium;
+  }
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl font-semibold text-gradient-gold;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-ink-700/60 border border-gold-400/15 text-stone-300;
+  }
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+}
